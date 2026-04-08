@@ -58,7 +58,7 @@ export default function MenuItemCard({ item, index = 0 }) {
   return (
     <div
       className="animate-card-enter"
-      style={{ animationDelay: `${index * 0.06}s`, opacity: 0 }}
+      style={{ animationDelay: `${index * 0.06}s` }}
     >
       <div
         className="relative flex flex-col overflow-hidden rounded-2xl transition-all duration-300"

@@ -12,6 +12,7 @@ import DashboardPage from './pages/admin/DashboardPage'
 import MenuManagePage from './pages/admin/MenuManagePage'
 import CategoriesPage from './pages/admin/CategoriesPage'
 import OrdersPage from './pages/admin/OrdersPage'
+import LeastSoldPage from './pages/admin/LeastSoldPage'
 
 function ProtectedRoute({ children }) {
   const { token } = useAuthStore()
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="menu" element={<MenuManagePage />} />
           <Route path="categories" element={<CategoriesPage />} />
           <Route path="orders" element={<OrdersPage />} />
+          <Route path="least-sold" element={<LeastSoldPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

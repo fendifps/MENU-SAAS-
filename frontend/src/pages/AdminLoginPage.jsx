@@ -5,7 +5,7 @@ import { Icon } from '@iconify/react'
 import useAuthStore from '../context/authStore'
 
 export default function AdminLoginPage() {
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPass, setShowPass] = useState(false)
   const { login, loading, error, clearError } = useAuthStore()
@@ -14,9 +14,11 @@ export default function AdminLoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     clearError()
-    const result = await login(email, password)
+    const result = await login(username, password)
     if (result.success) navigate('/admin')
   }
+
+  const fillDemo = () => { setUsername('admin'); setPassword('admin'); clearError() }
 
   return (
     <div className="min-h-screen bg-brand-blue flex items-center justify-center p-4">
@@ -52,16 +54,17 @@ export default function AdminLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Correo electrónico
+                Usuario
               </label>
               <div className="relative">
-                <Icon icon="mdi:email-outline" className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl" />
+                <Icon icon="mdi:account-outline" className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl" />
                 <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@restaurante.com"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="admin"
                   required
+                  autoComplete="username"
                   className="input-field pl-11"
                 />
               </div>
@@ -79,6 +82,7 @@ export default function AdminLoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
+                  autoComplete="current-password"
                   className="input-field pl-11 pr-11"
                 />
                 <button
@@ -110,9 +114,43 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <p className="text-center text-gray-400 text-xs mt-6">
-            ¿Olvidaste tu contraseña? Contacta al soporte técnico
-          </p>
+          {/* Credenciales de acceso */}
+          <div className="mt-6 rounded-2xl overflow-hidden border border-gray-100">
+            <div className="bg-gray-50 px-4 py-2.5 flex items-center justify-between">
+              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                <Icon icon="mdi:key-variant" className="text-brand-red" />
+                Credenciales de acceso
+              </span>
+              <button
+                type="button"
+                onClick={fillDemo}
+                className="text-xs font-semibold text-brand-red hover:text-red-700 transition-colors flex items-center gap-1"
+              >
+                <Icon icon="mdi:auto-fix" className="text-sm" />
+                Autocompletar
+              </button>
+            </div>
+            <div className="px-4 py-3 space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-gray-500 flex items-center gap-2">
+                  <Icon icon="mdi:account" className="text-gray-400" />
+                  Usuario
+                </span>
+                <code className="bg-gray-100 text-brand-blue font-bold px-3 py-1 rounded-lg text-xs tracking-wide">
+                  admin
+                </code>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-gray-500 flex items-center gap-2">
+                  <Icon icon="mdi:lock" className="text-gray-400" />
+                  Contraseña
+                </span>
+                <code className="bg-gray-100 text-brand-blue font-bold px-3 py-1 rounded-lg text-xs tracking-wide">
+                  admin
+                </code>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Quick link to menu */}

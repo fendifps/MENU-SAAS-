@@ -5,10 +5,11 @@ import { Icon } from '@iconify/react'
 import useAuthStore from '../../context/authStore'
 
 const NAV = [
-  { to: '/admin', icon: 'mdi:view-dashboard', label: 'Dashboard', end: true },
-  { to: '/admin/menu', icon: 'mdi:silverware-fork-knife', label: 'Menú' },
-  { to: '/admin/categories', icon: 'mdi:tag-multiple', label: 'Categorías' },
-  { to: '/admin/orders', icon: 'mdi:receipt-text', label: 'Órdenes' },
+  { to: '/admin',            icon: 'mdi:view-dashboard',        label: 'Dashboard',        end: true },
+  { to: '/admin/menu',       icon: 'mdi:silverware-fork-knife', label: 'Menú' },
+  { to: '/admin/categories', icon: 'mdi:tag-multiple',          label: 'Categorías' },
+  { to: '/admin/orders',     icon: 'mdi:receipt-text',          label: 'Órdenes' },
+  { to: '/admin/least-sold', icon: 'mdi:trending-down',         label: 'Menos Vendidos' },
 ]
 
 export default function AdminLayout() {
